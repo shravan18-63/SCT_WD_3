@@ -1,0 +1,86 @@
+/* Tailwind Custom Config */
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'dark-bg': '#0F172A',
+        'primary-dark': '#1E293B',
+        'accent-teal': '#2DD4BF',
+        'accent-purple': '#8B5CF6',
+        'deep-purple': '#4C1D95',
+      },
+      fontFamily: {
+        sans: ['Poppins', 'sans-serif'],
+        mono: ['Space Mono', 'monospace'],
+      },
+      boxShadow: {
+        '3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.5), 0 0 80px rgba(139, 92, 246, 0.2)',
+        'premium': '0 20px 50px rgba(0, 0, 0, 0.8)',
+      }
+    }
+  }
+}
+
+/* Global Styles */
+body {
+  background: linear-gradient(135deg, #0F172A 0%, #151C30 100%);
+  min-height: 100vh;
+  color: #E2E8F0;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+.quiz-card {
+  background-color: #1E293B;
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Custom Option Styles */
+.option-label {
+  transition: all 0.2s;
+  cursor: pointer;
+  border: 2px solid #334155;
+}
+
+.option-label:hover {
+  background-color: #334155;
+  border-color: #8B5CF6;
+}
+
+input:checked + .option-label {
+  background: #4C1D95;
+  border-color: #8B5CF6;
+  transform: scale(1.02);
+}
+
+/* Gradient Button */
+.gradient-button {
+  background-image: linear-gradient(90deg, #8B5CF6 0%, #2DD4BF 100%);
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+}
+
+.gradient-button:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 25px rgba(45, 212, 191, 0.6);
+}
+
+/* Animations */
+.question-transition {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.score-display {
+  animation: pulseIn 1s ease-out;
+}
+
+@keyframes pulseIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}

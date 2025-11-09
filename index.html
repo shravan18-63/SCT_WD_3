@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Premier AI Quiz Challenge</title>
+
+  <!-- ✅ Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ✅ Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- ✅ Link External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="p-4 md:p-8">
+
+  <header class="text-center mb-10">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-accent-purple to-accent-teal">
+      The Premier AI Quiz Challenge
+    </h1>
+    <p class="mt-2 text-lg text-slate-400 font-mono">Test your development skills. Powered by simulated intelligence.</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto">
+    <!-- Quiz Container Card -->
+    <div id="quiz-container" class="quiz-card p-6 md:p-10 rounded-xl shadow-3xl">
+
+      <!-- Progress Bar -->
+      <div class="mb-6">
+        <div class="h-2 bg-primary-dark rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-accent-purple to-accent-teal transition-all duration-500 ease-in-out" style="width: 0%"></div>
+        </div>
+        <p class="text-sm mt-2 text-slate-400 font-mono" id="progress-text">Question 0 of 0</p>
+      </div>
+
+      <!-- Quiz Content (Questions/Results) -->
+      <div id="quiz-content"></div>
+
+      <!-- Action Button -->
+      <div id="action-area" class="mt-8 flex justify-end">
+        <button id="submit-button" class="gradient-button text-white font-semibold py-3 px-8 rounded-lg shadow-md transition duration-300 opacity-50 cursor-not-allowed" disabled>
+          Submit Answer
+        </button>
+      </div>
+
+      <!-- AI Feedback Area -->
+      <div id="feedback-area" class="mt-8 p-4 bg-primary-dark border-l-4 border-accent-teal rounded-lg hidden transition duration-500 ease-in-out">
+        <p class="text-accent-teal font-semibold flex items-center mb-2">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944c6.547-.502 11.181 4.316 11.666 10.425.224 2.87-1.16 5.862-3.834 7.575-2.674 1.713-6.177 1.838-8.914.512C9.434 20.264 5.922 20.138 3.248 18.425 1.054 17.027 0 14.73 0 12.032c.11-.904.312-1.78.604-2.628L9 12z">
+            </path>
+          </svg>
+          AI Instant Feedback
+        </p>
+        <p id="ai-feedback-text" class="text-slate-300"></p>
+        <p id="ai-confidence-score" class="mt-2 text-sm text-slate-400 font-mono"></p>
+      </div>
+
+    </div>
+  </main>
+
+  
+  <script src="script.js"></script>
+
+</body>
+</html>
